@@ -130,3 +130,17 @@ main {
     margin-top: 40px;
     margin-bottom: 20px;
 }
+/* Mobile readability: the dark trees sit behind the text on small screens,
+   so give the content a light backing and stop the fixed background,
+   which mobile browsers don't support well. */
+@media (max-width: 768px) {
+    body {
+        background-attachment: scroll;
+    }
+
+    .homepage {
+        background: rgba(255, 255, 255, 0.85);
+        border-radius: 8px;
+        padding: 24px 16px;
+    }
+}
