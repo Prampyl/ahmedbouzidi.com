@@ -16,4 +16,5 @@ galas:
 
 There was a time I lived a whole year for a single night. With Etuville we built the school gala from nothing: a room, a sound, and a few hundred people who forgot what time it was.
 
-<span class="muted">The lights are off now. These are the traces.</span>
+The lights are off now. These are the traces.
+{.muted}

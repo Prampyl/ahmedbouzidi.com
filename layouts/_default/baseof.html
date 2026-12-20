@@ -3,17 +3,29 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
-    <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ site.Params.description }}{{ end }}">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500&family=Noto+Sans+Arabic:wght@400&family=Noto+Sans+SC:wght@400&display=swap">
-    <link rel="stylesheet" href="{{ "css/custom.css" | relURL }}">
+    {{- $endpoint := site.Params.spotifyNowPlaying }}
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'self'{{ with $endpoint }} {{ (urls.Parse .).Scheme }}://{{ (urls.Parse .).Host }}{{ end }}; base-uri 'self'; form-action 'none'">
+    {{- $title := cond .IsHome site.Title (printf "%s · %s" .Title site.Title) }}
+    {{- $desc := .Description | default site.Params.description }}
+    <title>{{ $title }}</title>
+    <meta name="description" content="{{ $desc }}">
+    <link rel="canonical" href="{{ .Permalink }}">
+    <link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="{{ site.Title }}">
+    <meta property="og:title" content="{{ $title }}">
+    <meta property="og:description" content="{{ $desc }}">
+    <meta property="og:url" content="{{ .Permalink }}">
+    <meta name="twitter:card" content="summary">
+    <link rel="preload" href="{{ "fonts/archivo-latin.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+    {{- /* ?v= changes whenever the file does, so browsers never pair new pages with a cached old stylesheet */}}
+    <link rel="stylesheet" href="{{ "css/custom.css" | relURL }}?v={{ readFile "static/css/custom.css" | md5 | truncate 10 "" }}">
+    <script src="{{ "js/lightbox.js" | relURL }}?v={{ readFile "static/js/lightbox.js" | md5 | truncate 10 "" }}" defer></script>
 </head>
 <body class="{{ if .IsHome }}is-home{{ end }}">
     <div class="pg">
         {{- if .IsHome }}
-        <img class="treeline" src="{{ "images/treeline.png" | relURL }}" alt="" aria-hidden="true">
+        <img class="treeline" src="{{ "images/treeline.webp" | relURL }}" alt="">
         {{- end }}
         {{ partial "navbar.html" . }}
         <div class="body">

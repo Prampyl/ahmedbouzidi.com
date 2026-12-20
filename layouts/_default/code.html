@@ -19,7 +19,7 @@
     <aside class="aside">
         <figure class="fig">
             {{ partial "picture.html" (dict "src" .Params.desk.src "alt" .Params.desk.alt "label" "the desk, late") }}
-            <figcaption class="caption">{{ .Params.desk.caption }}</figcaption>
+            <figcaption class="caption">{{ partial "text.html" .Params.desk.caption }}</figcaption>
         </figure>
     </aside>
 </div>

@@ -7,8 +7,9 @@ subline: "somewhere between the last song and the vélib ride home."
 now:
   reading: "[title]"
   photo:
-    src: ""          # e.g. images/photos/last.jpg (put the file in static/images/photos/)
-    alt: ""
+    src: "images/now/bridge-thumb.webp"   # small 4:3 crop shown in the column
+    full: "images/now/bridge.jpg"         # opens bigger on click (optional)
+    alt: "Friends posing at night under a graffiti-covered railway bridge, on wet cobblestones."
     caption: "[place, month, hour]"
 ---
 

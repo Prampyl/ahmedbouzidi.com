@@ -5,13 +5,14 @@
         {{ with .Params.subline }}<p class="subline">{{ . }}</p>{{ end }}
         <div class="bio">{{ .Content }}</div>
     </main>
-    <aside class="aside now" aria-label="now">
-        <p class="now-title">now</p>
+    <aside class="aside now" aria-labelledby="now-title">
+        <h2 class="now-title" id="now-title">now</h2>
         {{ partial "spotify.html" . }}
         {{ with .Params.now }}
         <div class="now-row"><span>reading</span><span class="now-value">{{ partial "text.html" .reading }}</span></div>
         <div class="now-photo">
-            {{ partial "picture.html" (dict "src" .photo.src "alt" .photo.alt "label" "last photo" "ratio" "4 / 3") }}
+            {{- $pic := partial "picture.html" (dict "src" .photo.src "alt" .photo.alt "label" "last photo" "ratio" "4 / 3") }}
+            {{- with .photo.full }}<a class="zoom" href="{{ . | relURL }}" aria-label="see the photo bigger">{{ $pic }}</a>{{ else }}{{ $pic }}{{ end }}
             <p class="caption">{{ partial "text.html" .photo.caption }}</p>
         </div>
         {{ end }}
