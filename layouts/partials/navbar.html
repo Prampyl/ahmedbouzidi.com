@@ -1,16 +1,9 @@
-<nav class="vertical-navbar" id="navbar">
-    <button class="toggle-navbar" id="toggle-navbar" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-list">
-        <span class="hamburger-line"></span>
-        <span class="hamburger-line"></span>
-        <span class="hamburger-line"></span>
-    </button>
-    <ul class="nav-list" id="nav-list">
-        <li class="nav-item"><a href="/">home</a></li>
-        {{/* These pages don't exist yet. Put the links back when they do.
-        <li class="nav-item"><a href="/events">events</a></li>
-        <li class="nav-item"><a href="/photos">photos</a></li>
-        <li class="nav-item"><a href="/code">code</a></li>
-        <li class="nav-item"><a href="/bookshelf">bookshelf</a></li>
-        */}}
-    </ul>
-</nav>  
+<nav class="nav" aria-label="Main">
+    <a class="nav-home" href="{{ "/" | relURL }}"{{ if .IsHome }} aria-current="page"{{ end }}><span class="dot" aria-hidden="true"></span>ahmed bouzidi</a>
+    <div class="nav-links">
+        {{- $current := . }}
+        {{- range site.Menus.main }}
+        <a href="{{ .URL }}"{{ if $current.IsMenuCurrent "main" . }} aria-current="page"{{ end }}>{{ .Name }}</a>
+        {{- end }}
+    </div>
+</nav>

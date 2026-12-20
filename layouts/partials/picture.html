@@ -1,0 +1,8 @@
+{{- /* A picture, or an empty marked slot until one is added.
+       Takes a dict: src (path under static/, optional), alt, label, ratio ("4 / 5"). */ -}}
+{{- $ratio := .ratio | default "4 / 5" -}}
+{{- with .src -}}
+<img class="pic" src="{{ . | relURL }}" alt="{{ $.alt }}" loading="lazy" style="aspect-ratio: {{ $ratio | safeCSS }}">
+{{- else -}}
+<div class="pic pic-empty" style="aspect-ratio: {{ $ratio | safeCSS }}" role="img" aria-label="photo to come{{ with $.label }}: {{ . }}{{ end }}"><span>{{ .label }}</span></div>
+{{- end -}}

@@ -1,9 +1,17 @@
 ---
 title: "Ahmed Bouzidi"
-description: "Welcome to my portfolio"
+subline: "somewhere between the last song and the vélib ride home."
+
+# The "now" column. "listening" comes from Spotify by itself.
+# Anything still in [brackets] shows up marked as a placeholder.
+now:
+  reading: "[title]"
+  photo:
+    src: ""          # e.g. images/photos/last.jpg (put the file in static/images/photos/)
+    alt: ""
+    caption: "[place, month, hour]"
 ---
 
-I'm Ahmed Bouzidi, an engineering student passionate about understanding the world around me. I also love building huge events to make people dream during one night. These days I work at Pigment in Paris and live my Parisian life through concerts, exhibitions and evenings hanging around rue Bichat. If you’re around, pleaaase reach out, nothing delights me more than random encounters.
+Paris, for now. My days go to Pigment, and my nights go wherever the music is.
 
-
-
+I drift between concerts and exhibitions. Every night ends the same way, at w6cid’s place on rue Bichat.

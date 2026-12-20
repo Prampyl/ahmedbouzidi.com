@@ -1,0 +1,18 @@
+{{ define "main" }}
+<div class="cols">
+    <main class="main">
+        <h1 class="page-title">{{ .Title }}</h1>
+        <p class="kicker">{{ .Params.kicker }}</p>
+        <div class="prose">{{ .Content }}</div>
+        {{ with .Params.closing }}<p class="closing">{{ . }}</p>{{ end }}
+    </main>
+    <aside class="aside">
+        {{ range .Params.galas }}
+        <figure class="fig">
+            {{ partial "picture.html" (dict "src" .src "alt" .alt "label" "gala") }}
+            <figcaption class="caption">{{ partial "text.html" .caption }}</figcaption>
+        </figure>
+        {{ end }}
+    </aside>
+</div>
+{{ end }}
