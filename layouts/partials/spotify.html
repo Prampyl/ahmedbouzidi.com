@@ -8,5 +8,5 @@
         <span class="spotify-artist" id="spotify-artist"></span>
     </a>
 </div>
-<script src="{{ "js/spotify.js" | relURL }}" defer></script>
+<script src="{{ "js/spotify.js" | relURL }}?v={{ readFile "static/js/spotify.js" | md5 | truncate 10 "" }}" defer></script>
 {{- end }}

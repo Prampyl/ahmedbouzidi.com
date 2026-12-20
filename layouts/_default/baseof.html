@@ -18,7 +18,8 @@
     <meta property="og:url" content="{{ .Permalink }}">
     <meta name="twitter:card" content="summary">
     <link rel="preload" href="{{ "fonts/archivo-latin.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="{{ "css/custom.css" | relURL }}">
+    {{- /* ?v= changes whenever the file does, so browsers never pair new pages with a cached old stylesheet */}}
+    <link rel="stylesheet" href="{{ "css/custom.css" | relURL }}?v={{ readFile "static/css/custom.css" | md5 | truncate 10 "" }}">
 </head>
 <body class="{{ if .IsHome }}is-home{{ end }}">
     <div class="pg">
