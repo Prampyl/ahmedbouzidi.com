@@ -1,0 +1,12 @@
+name = "ahmed-spotify"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+# Browsers on these origins may call the worker. Add http://localhost:1313 to test with `hugo server`.
+ALLOWED_ORIGINS = "https://ahmedbouzidi.com,https://www.ahmedbouzidi.com"
+
+# Secrets are not stored here. Set them once with:
+#   npx wrangler secret put SPOTIFY_CLIENT_ID
+#   npx wrangler secret put SPOTIFY_CLIENT_SECRET
+#   npx wrangler secret put SPOTIFY_REFRESH_TOKEN
