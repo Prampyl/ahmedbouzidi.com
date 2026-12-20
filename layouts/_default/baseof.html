@@ -3,19 +3,21 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{{ .Title }} | {{ .Site.Title }}</title>
+    <title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} | {{ .Site.Title }}{{ end }}</title>
     <link rel="stylesheet" href="{{ "css/custom.css" | relURL }}">
 </head>  
 <body>
-    <nav>{{ partial "navbar.html" . }}</nav>
+    {{ partial "navbar.html" . }}
     <main>
         {{ block "main" . }}{{ end }}
     </main>
 
     <script>
         document.getElementById('toggle-navbar').addEventListener('click', function() {
-            const navbar = document.getElementById('navbar');
-            navbar.classList.toggle('active');
+            const navList = document.getElementById('nav-list');
+            const open = navList.classList.toggle('active');
+            this.setAttribute('aria-expanded', open);
+            this.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
         });
     </script>
 </body>
