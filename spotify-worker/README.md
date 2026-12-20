@@ -2,7 +2,7 @@
 
 The site is static (GitHub Pages), so it can't hold Spotify secrets. This folder is a
 tiny Cloudflare Worker (free plan is plenty) that holds them and returns only the track
-you're playing, or the last one you played, as public JSON. The site's sticker reads it.
+you're playing, or the last one you played, as public JSON. The site shows it as one small line in the corner.
 
 Hugo ignores this folder; it is not part of the site build.
 
@@ -42,12 +42,12 @@ use apps in development mode.
    and push to `main`.
 
 Until step 4, the site looks exactly as before. If the worker is ever down, the
-sticker hides itself.
+line hides itself.
 
 ## Notes
 
 - Responses are cached for 30 seconds, so Spotify gets at most ~2 calls a minute no
-  matter how many people visit. The page refreshes the sticker every minute.
+  matter how many people visit. The page refreshes the line every minute.
 - Only `https://ahmedbouzidi.com` (and `www.`) may call the worker from a browser. To
   test with `hugo server`, add `http://localhost:1313` to `ALLOWED_ORIGINS` in
   `wrangler.toml` and redeploy.

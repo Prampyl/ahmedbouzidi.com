@@ -9,22 +9,20 @@
 
     function ago(iso) {
         var mins = Math.round((Date.now() - new Date(iso).getTime()) / 60000);
-        if (!(mins >= 0)) return 'Last played';
-        if (mins < 60) return 'Played ' + Math.max(mins, 1) + ' min ago';
+        if (!(mins >= 0)) return 'last played';
+        if (mins < 60) return 'played ' + Math.max(mins, 1) + ' min ago';
         var hrs = Math.round(mins / 60);
-        if (hrs < 24) return 'Played ' + hrs + ' h ago';
-        return 'Played ' + Math.round(hrs / 24) + ' d ago';
+        if (hrs < 24) return 'played ' + hrs + ' h ago';
+        return 'played ' + Math.round(hrs / 24) + ' d ago';
     }
 
     function render(d) {
         if (!d || !d.title) { box.hidden = true; return; }
         $('spotify-title').textContent = d.title;
         $('spotify-artist').textContent = d.artist || '';
-        $('spotify-status').textContent = d.isPlaying ? 'Now playing' : (d.playedAt ? ago(d.playedAt) : 'Last played');
+        $('spotify-status').textContent = d.isPlaying ? 'listening to' : (d.playedAt ? ago(d.playedAt) : 'last played');
         box.classList.toggle('is-playing', !!d.isPlaying);
         if (d.url) $('spotify-link').href = d.url;
-        var art = $('spotify-art');
-        if (d.albumArt) { art.src = d.albumArt; art.hidden = false; } else { art.hidden = true; }
         $('spotify-link').setAttribute('aria-label',
             $('spotify-status').textContent + ': ' + d.title + (d.artist ? ' by ' + d.artist : '') + ' (opens Spotify)');
         box.hidden = false;
