@@ -1,4 +1,4 @@
-// Fills the Spotify sticker from the worker. Stays hidden if the worker is
+// Fills the Spotify line from the worker. Stays hidden if the worker is
 // unreachable or has nothing to show, so a failure never leaves an empty box.
 (function () {
     var box = document.getElementById('spotify-widget');
