@@ -20,7 +20,7 @@
         if (!d || !d.title) { box.hidden = true; return; }
         $('spotify-title').textContent = d.title;
         $('spotify-artist').textContent = d.artist || '';
-        $('spotify-status').textContent = d.isPlaying ? 'listening to' : (d.playedAt ? ago(d.playedAt) : 'last played');
+        $('spotify-status').textContent = d.isPlaying ? 'listening' : (d.playedAt ? ago(d.playedAt) : 'last played');
         box.classList.toggle('is-playing', !!d.isPlaying);
         if (d.url) $('spotify-link').href = d.url;
         $('spotify-link').setAttribute('aria-label',
