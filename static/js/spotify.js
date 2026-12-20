@@ -1,5 +1,5 @@
-// Fills the Spotify line from the worker. Stays hidden if the worker is
-// unreachable or has nothing to show, so a failure never leaves an empty box.
+// Fills the Spotify line from the worker. Its room is kept (invisible) while it
+// loads, then it either shows or collapses, so a failure never leaves an empty box.
 (function () {
     var box = document.getElementById('spotify-widget');
     if (!box) return;
@@ -16,23 +16,29 @@
         return 'played ' + Math.round(hrs / 24) + ' d ago';
     }
 
+    var SPOTIFY_URL = /^https:\/\/open\.spotify\.com\//;
+
+    function hide() { box.hidden = true; box.classList.remove('is-ready'); }
+
     function render(d) {
-        if (!d || !d.title) { box.hidden = true; return; }
+        if (!d || !d.title) { hide(); return; }
         $('spotify-title').textContent = d.title;
         $('spotify-artist').textContent = d.artist || '';
         $('spotify-status').textContent = d.isPlaying ? 'listening' : (d.playedAt ? ago(d.playedAt) : 'last played');
         box.classList.toggle('is-playing', !!d.isPlaying);
-        if (d.url) $('spotify-link').href = d.url;
+        // Only ever link to Spotify, whatever the worker sends.
+        $('spotify-link').href = SPOTIFY_URL.test(d.url || '') ? d.url : 'https://open.spotify.com';
         $('spotify-link').setAttribute('aria-label',
             $('spotify-status').textContent + ': ' + d.title + (d.artist ? ' by ' + d.artist : '') + ' (opens Spotify)');
         box.hidden = false;
+        box.classList.add('is-ready');
     }
 
     function load() {
         fetch(endpoint, { headers: { Accept: 'application/json' } })
             .then(function (r) { return r.ok ? r.json() : null; })
             .then(render)
-            .catch(function () { box.hidden = true; });
+            .catch(hide);
     }
 
     load();

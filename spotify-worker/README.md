@@ -46,8 +46,15 @@ line hides itself.
 
 ## Notes
 
-- Responses are cached for 30 seconds, so Spotify gets at most ~2 calls a minute no
-  matter how many people visit. The page refreshes the line every minute.
+- Each worker instance keeps the last answer in memory for 30 seconds (and waits
+  30 seconds after a Spotify error before trying again), and on a custom domain the
+  answer is also shared through Cloudflare's cache. The page refreshes the line every
+  minute.
+- Cloudflare's shared cache does nothing on a `*.workers.dev` address, so for the
+  strongest protection serve the worker on your own domain: in the Cloudflare
+  dashboard, open the worker, then Settings > Domains & Routes > Add > Custom domain,
+  and enter e.g. `spotify.ahmedbouzidi.com` (the domain's DNS must be on Cloudflare).
+  Then point `spotifyNowPlaying` in `hugo.toml` at it.
 - Only `https://ahmedbouzidi.com` (and `www.`) may call the worker from a browser. To
   test with `hugo server`, add `http://localhost:1313` to `ALLOWED_ORIGINS` in
   `wrangler.toml` and redeploy.

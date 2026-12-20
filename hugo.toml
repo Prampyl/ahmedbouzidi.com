@@ -1,4 +1,4 @@
-baseURL = 'https://ahmedbouzidi.com/'
+baseURL = 'https://www.ahmedbouzidi.com/'
 title = 'Ahmed Bouzidi'
 disableKinds = ['taxonomy', 'term']
 
@@ -27,5 +27,5 @@ name = 'bookshelf'
 pageRef = '/bookshelf'
 weight = 4
 
-[markup.goldmark.renderer]
-unsafe = true
+[markup.goldmark.parser.attribute]
+block = true

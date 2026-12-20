@@ -13,8 +13,12 @@
 const TOKEN_URL = "https://accounts.spotify.com/api/token";
 const API = "https://api.spotify.com/v1/me/player";
 const CACHE_SECONDS = 30;
+const ERROR_CACHE_SECONDS = 30; // after a failure, wait before asking Spotify again
 
 let cachedToken = null; // { value, expiresAt } — lives as long as the isolate
+// Last answer, kept in memory per isolate. caches.default does nothing on a
+// *.workers.dev address, so this is what actually limits calls to Spotify there.
+let memo = null; // { body, ok, at }
 
 async function getAccessToken(env) {
   if (cachedToken && cachedToken.expiresAt > Date.now() + 60_000) {
@@ -33,20 +37,21 @@ async function getAccessToken(env) {
   });
   if (!res.ok) throw new Error(`token refresh failed: ${res.status}`);
   const data = await res.json();
+  if (data.refresh_token && data.refresh_token !== env.SPOTIFY_REFRESH_TOKEN) {
+    // Spotify may rotate the refresh token. The stored secret still works for now,
+    // but log it so it can be updated with `wrangler secret put` before it dies.
+    console.warn("Spotify returned a new refresh token; update SPOTIFY_REFRESH_TOKEN");
+  }
   cachedToken = { value: data.access_token, expiresAt: Date.now() + data.expires_in * 1000 };
   return cachedToken.value;
 }
 
+// Only what the site shows: title, artist and a link back to Spotify.
 function shapeTrack(track) {
   if (!track || !track.name) return null;
-  const images = (track.album && track.album.images) || [];
-  // Spotify lists images largest first; the 300px one is plenty for a widget.
-  const art = images.find((i) => i.width && i.width <= 300) || images[images.length - 1];
   return {
     title: track.name,
     artist: (track.artists || []).map((a) => a.name).join(", "),
-    album: track.album ? track.album.name : "",
-    albumArt: art ? art.url : null,
     url: track.external_urls ? track.external_urls.spotify : null,
   };
 }
@@ -82,7 +87,6 @@ function corsHeaders(request, env) {
   const headers = { Vary: "Origin" };
   if (origin && allowed.includes(origin)) {
     headers["Access-Control-Allow-Origin"] = origin;
-    headers["Access-Control-Allow-Methods"] = "GET, OPTIONS";
   }
   return headers;
 }
@@ -97,37 +101,47 @@ export default {
       return new Response("Not found", { status: 404, headers: cors });
     }
 
-    // Share one Spotify lookup across every visitor for CACHE_SECONDS.
-    const cache = caches.default;
-    const cacheKey = new Request(`${url.origin}/now-playing`);
-    let body;
-    const hit = await cache.match(cacheKey);
-    if (hit) {
-      body = await hit.text();
-    } else {
-      try {
-        body = JSON.stringify(await nowPlaying(env));
-      } catch (err) {
-        console.error(err);
-        return new Response(JSON.stringify({ error: "unavailable" }), {
-          status: 502,
-          headers: { ...cors, "Content-Type": "application/json", "Cache-Control": "no-store" },
-        });
-      }
-      ctx.waitUntil(
-        cache.put(
-          cacheKey,
-          new Response(body, { headers: { "Cache-Control": `public, max-age=${CACHE_SECONDS}` } }),
-        ),
-      );
+    const body = await lookup(env, ctx, url);
+    const headers = { ...cors, "Content-Type": "application/json", "X-Content-Type-Options": "nosniff" };
+    if (body === null) {
+      return new Response(JSON.stringify({ error: "unavailable" }), {
+        status: 502,
+        headers: { ...headers, "Cache-Control": "no-store" },
+      });
     }
-
-    return new Response(body, {
-      headers: {
-        ...cors,
-        "Content-Type": "application/json",
-        "Cache-Control": `public, max-age=${CACHE_SECONDS}`,
-      },
-    });
+    return new Response(body, { headers: { ...headers, "Cache-Control": `public, max-age=${CACHE_SECONDS}` } });
   },
 };
+
+// One Spotify lookup is shared by every visitor for CACHE_SECONDS: first from
+// this isolate's memory, then from the data centre's cache (custom domains only).
+// Returns the JSON body, or null while Spotify is failing.
+async function lookup(env, ctx, url) {
+  const now = Date.now();
+  if (memo && now - memo.at < (memo.ok ? CACHE_SECONDS : ERROR_CACHE_SECONDS) * 1000) {
+    return memo.ok ? memo.body : null;
+  }
+
+  const cache = caches.default;
+  const cacheKey = new Request(`${url.origin}/now-playing`);
+  const hit = await cache.match(cacheKey);
+  if (hit) {
+    const body = await hit.text();
+    memo = { body, ok: true, at: now };
+    return body;
+  }
+
+  let body;
+  try {
+    body = JSON.stringify(await nowPlaying(env));
+  } catch (err) {
+    console.error(err);
+    memo = { body: null, ok: false, at: now };
+    return null;
+  }
+  memo = { body, ok: true, at: now };
+  ctx.waitUntil(
+    cache.put(cacheKey, new Response(body, { headers: { "Cache-Control": `public, max-age=${CACHE_SECONDS}` } })),
+  );
+  return body;
+}

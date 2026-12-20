@@ -7,7 +7,7 @@
             {{ range .Params.books }}
             <li class="item">
                 <div class="item-head">
-                    <span class="item-name"><i>{{ with .url }}<a href="{{ . }}">{{ end }}{{ .title }}{{ with .url }}</a>{{ end }}</i></span>
+                    <span class="item-name"><cite>{{ with .url }}<a href="{{ . }}">{{ end }}{{ .title }}{{ with .url }} ↗</a>{{ end }}</cite></span>
                     <span class="item-meta">{{ .author }}</span>
                 </div>
                 <p class="item-line">{{ partial "text.html" .line }}</p>

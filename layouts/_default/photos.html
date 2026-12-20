@@ -3,15 +3,19 @@
     <main class="main">
         <h1 class="page-title">{{ .Title }}</h1>
         <p class="kicker">{{ .Params.kicker }}</p>
-        <div class="grid">
-            {{ range .Params.photos }}
-            {{ partial "picture.html" (dict "src" .src "alt" .alt "label" "" "ratio" "1 / 1") }}
-            {{ end }}
-        </div>
-        {{ with .Params.caption }}<p class="caption">{{ partial "text.html" . }}</p>{{ end }}
     </main>
     <aside class="aside">
         <div class="prose">{{ .Content }}</div>
     </aside>
 </div>
+{{- /* the photos get the full width of the page */}}
+<section class="photos-grid" aria-label="photos">
+    <div class="grid">
+        {{ range .Params.photos }}
+        {{- $pic := partial "picture.html" (dict "src" .src "alt" .alt "label" "" "ratio" "1 / 1") }}
+        {{- with .src }}<a href="{{ . | relURL }}">{{ $pic }}</a>{{ else }}{{ $pic }}{{ end }}
+        {{ end }}
+    </div>
+    {{ with .Params.caption }}<p class="caption">{{ partial "text.html" . }}</p>{{ end }}
+</section>
 {{ end }}

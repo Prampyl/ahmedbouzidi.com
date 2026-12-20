@@ -5,8 +5,8 @@
         {{ with .Params.subline }}<p class="subline">{{ . }}</p>{{ end }}
         <div class="bio">{{ .Content }}</div>
     </main>
-    <aside class="aside now" aria-label="now">
-        <p class="now-title">now</p>
+    <aside class="aside now" aria-labelledby="now-title">
+        <h2 class="now-title" id="now-title">now</h2>
         {{ partial "spotify.html" . }}
         {{ with .Params.now }}
         <div class="now-row"><span>reading</span><span class="now-value">{{ partial "text.html" .reading }}</span></div>
