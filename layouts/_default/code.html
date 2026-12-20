@@ -1,0 +1,26 @@
+{{ define "main" }}
+<div class="cols">
+    <main class="main">
+        <h1 class="page-title">{{ .Title }}</h1>
+        <p class="kicker">{{ .Params.kicker }}</p>
+        <ul class="list">
+            {{ range .Params.projects }}
+            <li class="item">
+                <div class="item-head">
+                    <span class="item-name">{{ with .url }}<a href="{{ . }}">{{ end }}{{ .name }}{{ with .url }} ↗</a>{{ end }}</span>
+                    <span class="item-meta">{{ .status }}</span>
+                </div>
+                <p class="item-line">{{ partial "text.html" .line }}</p>
+            </li>
+            {{ end }}
+        </ul>
+        <p class="more"><a href="{{ site.Params.github }}">more, unfinished, on github</a></p>
+    </main>
+    <aside class="aside">
+        <figure class="fig">
+            {{ partial "picture.html" (dict "src" .Params.desk.src "alt" .Params.desk.alt "label" "the desk, late") }}
+            <figcaption class="caption">{{ .Params.desk.caption }}</figcaption>
+        </figure>
+    </aside>
+</div>
+{{ end }}

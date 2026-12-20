@@ -1,0 +1,7 @@
+{{- /* Prints a line of copy. A line still in [brackets] is a placeholder waiting
+       for real words, so it is shown marked, never passed off as finished. */ -}}
+{{- if hasPrefix . "[" -}}
+<span class="todo" title="placeholder: replace in the content file">{{ . }}</span>
+{{- else -}}
+{{ . | markdownify }}
+{{- end -}}

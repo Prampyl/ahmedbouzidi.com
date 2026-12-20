@@ -1,25 +1,28 @@
 <!DOCTYPE html>
-<html lang="{{ .Site.LanguageCode }}">
+<html lang="en">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} | {{ .Site.Title }}{{ end }}</title>
+    <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
+    <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ site.Params.description }}{{ end }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500&family=Noto+Sans+Arabic:wght@400&family=Noto+Sans+SC:wght@400&display=swap">
     <link rel="stylesheet" href="{{ "css/custom.css" | relURL }}">
-</head>  
-<body>
-    {{ partial "navbar.html" . }}
-    <main>
-        {{ block "main" . }}{{ end }}
-    </main>
-    {{ partial "spotify.html" . }}
-
-    <script>
-        document.getElementById('toggle-navbar').addEventListener('click', function() {
-            const navList = document.getElementById('nav-list');
-            const open = navList.classList.toggle('active');
-            this.setAttribute('aria-expanded', open);
-            this.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-        });
-    </script>
+</head>
+<body class="{{ if .IsHome }}is-home{{ end }}">
+    <div class="pg">
+        {{- if .IsHome }}
+        <img class="treeline" src="{{ "images/treeline.png" | relURL }}" alt="" aria-hidden="true">
+        {{- end }}
+        {{ partial "navbar.html" . }}
+        <div class="body">
+            {{ block "main" . }}{{ end }}
+        </div>
+        <footer class="footer">
+            <span>made in paris, somewhere between two songs.</span>
+            <span><a href="{{ site.Params.linkedin }}">linkedin</a> / <a href="{{ site.Params.github }}">github</a></span>
+        </footer>
+    </div>
 </body>
 </html>

@@ -1,0 +1,9 @@
+{{ define "main" }}
+<div class="cols">
+    <main class="main">
+        <h1 class="page-title">{{ .Title }}</h1>
+        {{ with .Params.kicker }}<p class="kicker">{{ . }}</p>{{ end }}
+        <div class="prose">{{ .Content }}</div>
+    </main>
+</div>
+{{ end }}

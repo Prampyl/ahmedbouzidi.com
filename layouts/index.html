@@ -1,19 +1,20 @@
-{{define "main" }}
-<div class="homepage">
-    <section class="hero">
-        <h1>Hi/Bonjour/السلام عليكم/你好</h1>
-        <p class="description">{{ .Params.description }}</p>
-    </section>
-    <section class="content">
-        {{ .Content }}
-    </section>
-    <section class="contact">
-        <h2>Get In Touch</h2>
-        <p style="color: black; letter-spacing: 0.05em;">
-            <a href="https://www.linkedin.com/in/ahmed-bouzidi-0288681b5/" style="color: black; margin-right: 20px; text-decoration: none;">Linkedin</a>
-            <a href="https://github.com/prampyl" style="color: black; margin-right: 20px; text-decoration: none;">Github</a>
-            <a href="https://etuville.fr/" style="color: black; text-decoration: none;">My event association</a>
-        </p>
-    </section>
+{{ define "main" }}
+<div class="cols">
+    <main class="main home">
+        <h1 class="greeting">hi / bonjour / <span lang="ar">السلام عليكم</span> / <span lang="zh">你好</span></h1>
+        {{ with .Params.subline }}<p class="subline">{{ . }}</p>{{ end }}
+        <div class="bio">{{ .Content }}</div>
+    </main>
+    <aside class="aside now" aria-label="now">
+        <p class="now-title">now</p>
+        {{ partial "spotify.html" . }}
+        {{ with .Params.now }}
+        <div class="now-row"><span>reading</span><span class="now-value">{{ partial "text.html" .reading }}</span></div>
+        <div class="now-photo">
+            {{ partial "picture.html" (dict "src" .photo.src "alt" .photo.alt "label" "last photo" "ratio" "4 / 3") }}
+            <p class="caption">{{ partial "text.html" .photo.caption }}</p>
+        </div>
+        {{ end }}
+    </aside>
 </div>
-{{end}}
+{{ end }}
