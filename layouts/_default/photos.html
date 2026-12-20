@@ -13,7 +13,7 @@
     <div class="grid">
         {{ range .Params.photos }}
         {{- $pic := partial "picture.html" (dict "src" .src "alt" .alt "label" "" "ratio" "1 / 1") }}
-        {{- with .src }}<a href="{{ . | relURL }}">{{ $pic }}</a>{{ else }}{{ $pic }}{{ end }}
+        {{- with .src }}<a class="zoom" href="{{ . | relURL }}">{{ $pic }}</a>{{ else }}{{ $pic }}{{ end }}
         {{ end }}
     </div>
     {{ with .Params.caption }}<p class="caption">{{ partial "text.html" . }}</p>{{ end }}

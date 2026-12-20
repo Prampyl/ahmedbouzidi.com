@@ -11,7 +11,8 @@
         {{ with .Params.now }}
         <div class="now-row"><span>reading</span><span class="now-value">{{ partial "text.html" .reading }}</span></div>
         <div class="now-photo">
-            {{ partial "picture.html" (dict "src" .photo.src "alt" .photo.alt "label" "last photo" "ratio" "4 / 3") }}
+            {{- $pic := partial "picture.html" (dict "src" .photo.src "alt" .photo.alt "label" "last photo" "ratio" "4 / 3") }}
+            {{- with .photo.full }}<a class="zoom" href="{{ . | relURL }}" aria-label="see the photo bigger">{{ $pic }}</a>{{ else }}{{ $pic }}{{ end }}
             <p class="caption">{{ partial "text.html" .photo.caption }}</p>
         </div>
         {{ end }}

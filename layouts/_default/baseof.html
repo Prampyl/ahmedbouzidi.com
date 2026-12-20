@@ -20,6 +20,7 @@
     <link rel="preload" href="{{ "fonts/archivo-latin.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
     {{- /* ?v= changes whenever the file does, so browsers never pair new pages with a cached old stylesheet */}}
     <link rel="stylesheet" href="{{ "css/custom.css" | relURL }}?v={{ readFile "static/css/custom.css" | md5 | truncate 10 "" }}">
+    <script src="{{ "js/lightbox.js" | relURL }}?v={{ readFile "static/js/lightbox.js" | md5 | truncate 10 "" }}" defer></script>
 </head>
 <body class="{{ if .IsHome }}is-home{{ end }}">
     <div class="pg">
