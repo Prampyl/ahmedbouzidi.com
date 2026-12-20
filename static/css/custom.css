@@ -70,7 +70,7 @@ a:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
     padding: 32px var(--pad-x);
     display: flex;
     flex-direction: column;
-    gap: 64px;
+    gap: clamp(32px, 6vh, 64px); /* tighter on short screens so home fits without scrolling */
     background: var(--ground) url("../images/grain.webp");
 }
 
@@ -123,7 +123,7 @@ a:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
 .fig { margin: 0 0 24px; }
 
 /* home */
-.home { padding-top: 8vh; }
+.home { padding-top: clamp(0px, 16vh - 80px, 72px); }
 .greeting {
     font-size: clamp(30px, 3.4vw, 46px);
     line-height: 1.25;
@@ -153,7 +153,7 @@ a:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
 .is-home .footer { color: #BDB8B0; }
 .is-home .footer a { text-decoration-color: rgba(255, 255, 255, .35); }
 .is-home .footer a:hover { color: #fff; text-decoration-color: currentColor; }
-.is-home .body { padding-bottom: 22vh; }
+.is-home .body { padding-bottom: max(64px, 18vh - 40px); }
 
 /* now column */
 .now-title { margin: 0 0 16px; color: var(--red); font-size: inherit; font-weight: 400; }
