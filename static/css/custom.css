@@ -144,3 +144,132 @@ main {
         padding: 24px 16px;
     }
 }
+
+/* Spotify sticker: paper, black ink, one red accent, to match the zine redesign. */
+.spotify-widget {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 900;
+    max-width: 300px;
+    transform: rotate(-2deg);
+}
+
+.spotify-widget[hidden] {
+    display: none;
+}
+
+.spotify-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px 10px 10px;
+    background: #f3eee3;
+    color: #111;
+    text-decoration: none;
+    border: 3px solid #111;
+    box-shadow: 5px 5px 0 #111;
+    transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.spotify-link:hover,
+.spotify-link:focus-visible {
+    transform: translate(-2px, -2px);
+    box-shadow: 7px 7px 0 #d7261e;
+}
+
+.spotify-link:focus-visible {
+    outline: 2px dashed #d7261e;
+    outline-offset: 4px;
+}
+
+.spotify-art {
+    flex: none;
+    width: 64px;
+    height: 64px;
+    object-fit: cover;
+    border: 2px solid #111;
+    filter: grayscale(1) contrast(1.2);
+}
+
+.spotify-link:hover .spotify-art,
+.spotify-widget.is-playing .spotify-art {
+    filter: none;
+}
+
+.spotify-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.spotify-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-family: "Archivo", "Helvetica Neue", Arial, sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #d7261e;
+}
+
+.spotify-title {
+    font-family: "Anton", Impact, "Arial Narrow Bold", sans-serif;
+    font-size: 20px;
+    line-height: 1.1;
+    text-transform: uppercase;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.spotify-artist {
+    font-family: "Archivo", "Helvetica Neue", Arial, sans-serif;
+    font-size: 13px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.spotify-bars {
+    display: none;
+    align-items: flex-end;
+    gap: 2px;
+    height: 10px;
+}
+
+.spotify-widget.is-playing .spotify-bars {
+    display: inline-flex;
+}
+
+.spotify-bars i {
+    width: 3px;
+    height: 100%;
+    background: #d7261e;
+    animation: spotify-bounce 0.9s ease-in-out infinite;
+}
+
+.spotify-bars i:nth-child(2) { animation-delay: -0.3s; }
+.spotify-bars i:nth-child(3) { animation-delay: -0.6s; }
+
+@keyframes spotify-bounce {
+    0%, 100% { transform: scaleY(0.3); transform-origin: bottom; }
+    50% { transform: scaleY(1); transform-origin: bottom; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .spotify-bars i { animation: none; }
+    .spotify-link { transition: none; }
+}
+
+/* On phones, sit at the end of the page instead of covering the content. */
+@media (max-width: 768px) {
+    .spotify-widget {
+        position: static;
+        max-width: none;
+        margin: 24px 16px 32px;
+        transform: rotate(-1deg);
+    }
+}

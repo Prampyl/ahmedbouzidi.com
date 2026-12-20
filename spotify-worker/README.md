@@ -1,0 +1,54 @@
+# Spotify "now playing" widget
+
+The site is static (GitHub Pages), so it can't hold Spotify secrets. This folder is a
+tiny Cloudflare Worker (free plan is plenty) that holds them and returns only the track
+you're playing, or the last one you played, as public JSON. The site's sticker reads it.
+
+Hugo ignores this folder; it is not part of the site build.
+
+## One-time setup (about 15 minutes)
+
+You need Spotify Premium: since February 2026, Spotify only lets Premium accounts
+use apps in development mode.
+
+1. **Create a Spotify app.** Go to <https://developer.spotify.com/dashboard>, click
+   *Create app*, pick *Web API*, and add this Redirect URI exactly:
+   `http://127.0.0.1:8888/callback`. Copy the Client ID and Client Secret.
+
+2. **Get a refresh token.** On your computer, in this folder:
+
+   ```sh
+   SPOTIFY_CLIENT_ID=xxx SPOTIFY_CLIENT_SECRET=yyy node get-refresh-token.mjs
+   ```
+
+   Open the link it prints, approve, and copy the refresh token from the terminal.
+   It only asks for "currently playing" and "recently played" access.
+
+3. **Deploy the worker.** With a free Cloudflare account:
+
+   ```sh
+   npx wrangler login
+   npx wrangler secret put SPOTIFY_CLIENT_ID
+   npx wrangler secret put SPOTIFY_CLIENT_SECRET
+   npx wrangler secret put SPOTIFY_REFRESH_TOKEN
+   npx wrangler deploy
+   ```
+
+   Wrangler prints a URL like `https://ahmed-spotify.<you>.workers.dev`.
+   Check `https://ahmed-spotify.<you>.workers.dev/now-playing` in a browser.
+
+4. **Turn the widget on.** In `hugo.toml`, set
+   `spotifyNowPlaying = 'https://ahmed-spotify.<you>.workers.dev/now-playing'`
+   and push to `main`.
+
+Until step 4, the site looks exactly as before. If the worker is ever down, the
+sticker hides itself.
+
+## Notes
+
+- Responses are cached for 30 seconds, so Spotify gets at most ~2 calls a minute no
+  matter how many people visit. The page refreshes the sticker every minute.
+- Only `https://ahmedbouzidi.com` (and `www.`) may call the worker from a browser. To
+  test with `hugo server`, add `http://localhost:1313` to `ALLOWED_ORIGINS` in
+  `wrangler.toml` and redeploy.
+- To revoke access, remove the app at <https://www.spotify.com/account/apps/>.

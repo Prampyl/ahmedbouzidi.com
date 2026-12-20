@@ -1,3 +1,8 @@
 baseURL = 'https://ahmedbouzidi.com/'
 languageCode = 'en-us'
 title = 'Ahmed Bouzidi'
+
+[params]
+# URL of the Spotify worker (see spotify-worker/README.md), ending in /now-playing.
+# Leave empty to hide the widget.
+spotifyNowPlaying = ''

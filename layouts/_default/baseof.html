@@ -11,6 +11,7 @@
     <main>
         {{ block "main" . }}{{ end }}
     </main>
+    {{ partial "spotify.html" . }}
 
     <script>
         document.getElementById('toggle-navbar').addEventListener('click', function() {
