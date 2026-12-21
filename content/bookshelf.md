@@ -22,8 +22,9 @@ books:
     line: "[your line]"
 
 nightstand:
-  src: ""
-  alt: ""
+  src: ""      # a photo under static/ wins over the cover
+  cover: "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1529591917i/40603587.jpg"   # Goodreads cover, fetched at build time
+  alt: "Cover of The Last Wish, the first Witcher book by Andrzej Sapkowski."
   title: "The Witcher"
   url: "https://www.goodreads.com/book/show/40603587-the-last-wish"   # Goodreads page of the book
 ---

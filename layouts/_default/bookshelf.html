@@ -16,8 +16,27 @@
         </ul>
     </main>
     <aside class="aside">
-        <figure class="fig">
-            {{ partial "picture.html" (dict "src" .Params.nightstand.src "alt" .Params.nightstand.alt "label" "the nightstand") }}
+        {{- $isCover := false }}
+        {{- with .Params.nightstand }}{{ if and (not .src) .cover }}{{ $isCover = true }}{{ end }}{{ end }}
+        <figure class="fig{{ if $isCover }} fig-cover{{ end }}">
+            {{- /* The nightstand picture: a photo under static/ (src) if there is one, else the
+                   book cover (cover, e.g. from Goodreads), fetched once at build time and served
+                   from this site, so no visitor's browser ever calls Goodreads. */}}
+            {{- $n := .Params.nightstand }}
+            {{- $src := $n.src }}{{ $ratio := "4 / 5" }}{{ $alt := $n.alt }}
+            {{- if and (not $src) $n.cover }}
+                {{- with try (resources.GetRemote $n.cover) }}
+                    {{- with .Err }}{{ warnf "nightstand cover not fetched: %s" . }}
+                    {{- else with .Value }}
+                        {{- $img := . }}
+                        {{- if gt $img.Width 600 }}{{ $img = $img.Resize "600x" }}{{ end }}
+                        {{- $src = $img.RelPermalink }}
+                        {{- $ratio = printf "%d / %d" $img.Width $img.Height }}
+                        {{- $alt = $alt | default (printf "Cover of %s." $n.title) }}
+                    {{- end }}
+                {{- end }}
+            {{- end }}
+            {{ partial "picture.html" (dict "src" $src "alt" $alt "label" "the nightstand" "ratio" $ratio) }}
             <figcaption class="caption">on the nightstand now: {{ with .Params.nightstand.url }}<a href="{{ . }}" target="_blank" rel="noopener"><cite>{{ $.Params.nightstand.title }}</cite> ↗</a>{{ else }}{{ partial "text.html" .Params.nightstand.title }}{{ end }}</figcaption>
         </figure>
     </aside>
