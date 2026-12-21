@@ -3,8 +3,11 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    {{- $endpoint := site.Params.spotifyNowPlaying }}
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'self'{{ with $endpoint }} {{ (urls.Parse .).Scheme }}://{{ (urls.Parse .).Host }}{{ end }}; base-uri 'self'; form-action 'none'">
+    {{- $connect := slice }}
+    {{- range slice site.Params.spotifyNowPlaying site.Params.letterboxdRecent }}{{ with . }}
+    {{- $u := urls.Parse . }}{{ $connect = $connect | append (printf "%s://%s" $u.Scheme $u.Host) }}
+    {{- end }}{{ end }}
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'self'{{ range uniq $connect }} {{ . }}{{ end }}; base-uri 'self'; form-action 'none'">
     {{- $title := cond .IsHome site.Title (printf "%s · %s" .Title site.Title) }}
     {{- $desc := .Description | default site.Params.description }}
     <title>{{ $title }}</title>
