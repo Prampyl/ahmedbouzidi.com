@@ -11,10 +11,13 @@
 {{- /* the photos get the full width of the page */}}
 <section class="photos-grid" aria-label="photos">
     <div class="grid">
-        {{ range .Params.photos }}
-        {{- $pic := partial "picture.html" (dict "src" .src "alt" .alt "label" "" "ratio" "1 / 1") }}
-        {{- with .src }}<a class="zoom" href="{{ . | relURL }}">{{ $pic }}</a>{{ else }}{{ $pic }}{{ end }}
-        {{ end }}
+        {{- $photos := partial "photo-list.html" . }}
+        {{- range $photos }}
+        <a class="zoom" href="{{ .full.RelPermalink }}"><img class="pic" src="{{ .thumb.RelPermalink }}" width="{{ .thumb.Width }}" height="{{ .thumb.Height }}" alt="{{ .alt }}" loading="lazy" decoding="async" style="aspect-ratio: 1 / 1"></a>
+        {{- else }}
+        {{- /* nothing dropped in yet: show empty slots */}}
+        {{ range seq 9 }}{{ partial "picture.html" (dict "src" "" "alt" "" "label" "" "ratio" "1 / 1") }}{{ end }}
+        {{- end }}
     </div>
     {{ with .Params.caption }}<p class="caption">{{ partial "text.html" . }}</p>{{ end }}
 </section>

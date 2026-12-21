@@ -29,6 +29,14 @@ jobs:
           hugo-version: '0.152.2'
           extended: true
 
+      # Keep the resized photos between builds so only new ones get processed.
+      - name: Cache resized images
+        uses: actions/cache@v4
+        with:
+          path: resources/_gen
+          key: hugo-images-${{ hashFiles('assets/photos/**') }}
+          restore-keys: hugo-images-
+
       - name: Build Hugo site
         run: hugo --minify
 

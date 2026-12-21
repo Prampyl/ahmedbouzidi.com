@@ -1,0 +1,47 @@
+name: Strip location from photos
+
+# When photos land in assets/photos/, remove GPS and other camera metadata
+# from the files in the repo, keeping only what the site uses (rotation and
+# the date taken), and commit the cleaned files back.
+#
+# This cleans the current files only: a file's first version stays in git
+# history. To keep a location fully private, remove it before uploading.
+
+on:
+  push:
+    paths:
+      - 'assets/photos/**'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: strip-photos-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  strip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install exiftool
+        run: sudo apt-get update -q && sudo apt-get install -y -q libimage-exiftool-perl
+
+      - name: Strip metadata
+        run: |
+          exiftool -r -overwrite_original -q \
+            -ext jpg -ext jpeg -ext png -ext webp \
+            -all= -tagsFromFile @ -Orientation -DateTimeOriginal \
+            assets/photos
+          # Show what's left on each photo, for the log.
+          exiftool -r -s -G1 -ext jpg -ext jpeg -ext png -ext webp \
+            -GPS:all -Orientation -DateTimeOriginal assets/photos || true
+
+      - name: Commit cleaned files
+        run: |
+          if git diff --quiet; then echo "Nothing to strip."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898729+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Strip location and camera data from photos"
+          git push
