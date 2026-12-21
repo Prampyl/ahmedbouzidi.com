@@ -59,3 +59,16 @@ line hides itself.
   test with `hugo server`, add `http://localhost:1313` to `ALLOWED_ORIGINS` in
   `wrangler.toml` and redeploy.
 - To revoke access, remove the app at <https://www.spotify.com/account/apps/>.
+
+## Letterboxd: the "watched" lines
+
+The same worker also serves `/letterboxd`: the last three films from the public RSS feed of
+the Letterboxd profile set in `LETTERBOXD_USER` (`wrangler.toml`). Letterboxd's API is
+invite-only, but the feed needs no key or account, so there is no secret to add.
+
+To turn it on after pulling this change, run `npx wrangler deploy` once in this folder.
+Until then `/letterboxd` answers 404 and the lines stay hidden. Check
+`https://ahmed-spotify.<you>.workers.dev/letterboxd` in a browser afterwards.
+
+The answer is kept for 15 minutes (5 minutes after a Letterboxd error), so a new diary
+entry can take that long to show. To hide the lines, empty `letterboxdRecent` in `hugo.toml`.

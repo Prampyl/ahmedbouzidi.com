@@ -1,0 +1,10 @@
+{{- /* The "watched" lines of the home page's now column: the last films from the
+       Letterboxd diary. Filled by js/letterboxd.js from the worker; stays hidden
+       when the worker has nothing to show. */ -}}
+{{- with site.Params.letterboxdRecent }}
+<div class="now-row films-widget" id="films-widget" data-endpoint="{{ . }}">
+    <a class="films-label" id="films-profile" href="https://letterboxd.com/" target="_blank" rel="noopener">watched</a>
+    <ul class="now-value films-list" id="films-list"></ul>
+</div>
+<script src="{{ "js/letterboxd.js" | relURL }}?v={{ readFile "static/js/letterboxd.js" | md5 | truncate 10 "" }}" defer></script>
+{{- end }}

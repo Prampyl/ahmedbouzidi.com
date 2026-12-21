@@ -5,6 +5,8 @@ compatibility_date = "2026-12-01"
 [vars]
 # Browsers on these origins may call the worker. Add http://localhost:1313 to test with `hugo server`.
 ALLOWED_ORIGINS = "https://ahmedbouzidi.com,https://www.ahmedbouzidi.com"
+# Public Letterboxd profile read for /letterboxd (its RSS feed; no key needed).
+LETTERBOXD_USER = "prampyl"
 
 # Secrets are not stored here. Set them once with:
 #   npx wrangler secret put SPOTIFY_CLIENT_ID

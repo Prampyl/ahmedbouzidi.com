@@ -8,6 +8,7 @@
     <aside class="aside now" aria-labelledby="now-title">
         <h2 class="now-title" id="now-title">now</h2>
         {{ partial "spotify.html" . }}
+        {{ partial "letterboxd.html" . }}
         {{ with .Params.now }}
         <div class="now-row"><span>reading</span><span class="now-value">{{ partial "text.html" .reading }}</span></div>
         <div class="now-photo">
