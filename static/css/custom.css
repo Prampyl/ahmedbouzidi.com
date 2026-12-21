@@ -121,6 +121,7 @@ a:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
 .closing { margin: 48px 0 0; padding-top: 16px; border-top: 1px solid var(--line); width: fit-content; font-style: italic; }
 .caption { margin: 8px 0 0; font-size: 14px; color: var(--mute); }
 .fig { margin: 0 0 24px; }
+.fig-cover .pic { width: min(100%, 220px); box-shadow: 0 1px 2px rgba(0, 0, 0, .12), 0 8px 24px rgba(0, 0, 0, .12); } /* a book cover, kept book-sized */
 
 /* home */
 .home { padding-top: clamp(0px, 16vh - 80px, 72px); }
