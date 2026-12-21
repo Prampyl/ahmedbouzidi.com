@@ -3,8 +3,10 @@
        when the worker has nothing to show. */ -}}
 {{- with site.Params.letterboxdRecent }}
 <div class="now-row films-widget" id="films-widget" data-endpoint="{{ . }}">
-    <a class="films-label" id="films-profile" href="https://letterboxd.com/" target="_blank" rel="noopener">watched</a>
-    <ul class="now-value films-list" id="films-list"></ul>
+    <span class="films-label">watched</span>
+    <ul class="now-value films-list" id="films-list">
+        <li class="films-more"><a id="films-profile" href="https://letterboxd.com/prampyl/" target="_blank" rel="noopener">all on letterboxd ↗</a></li>
+    </ul>
 </div>
 <script src="{{ "js/letterboxd.js" | relURL }}?v={{ readFile "static/js/letterboxd.js" | md5 | truncate 10 "" }}" defer></script>
 {{- end }}
