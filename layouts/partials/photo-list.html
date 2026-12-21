@@ -1,0 +1,41 @@
+{{- /* Every picture dropped in assets/photos/, ready for the photos page.
+       Order: the files named in the page's `photos:` list come first, in that order;
+       the rest follow, newest first (date the photo was taken, else file name).
+       Returns a slice of dicts: thumb and full (resized images) and alt. */ -}}
+{{- $notes := dict -}}
+{{- $named := slice -}}
+{{- range $p := .Params.photos -}}
+  {{- with $p.file -}}
+    {{- $notes = merge $notes (dict (lower .) $p) -}}
+    {{- $named = $named | append (lower .) -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $first := slice -}}
+{{- $rest := slice -}}
+{{- range resources.Match "photos/**" -}}
+  {{- if and (eq .ResourceType "image") (ne .MediaType.SubType "svg") -}}
+    {{- $name := path.Base .Name | lower -}}
+    {{- $note := index $notes $name | default dict -}}
+    {{- /* Turn phone photos the right way up, then make the two sizes. */ -}}
+    {{- $img := .Filter images.AutoOrient -}}
+    {{- $thumb := $img.Fill "800x800 webp q78 Smart" -}}
+    {{- $full := $img -}}
+    {{- if or (gt $img.Width 2000) (gt $img.Height 2000) (ne .MediaType.SubType "webp") -}}
+      {{- $full = $img.Fit "2000x2000 webp q82" -}}
+    {{- end -}}
+    {{- $taken := "" -}}
+    {{- with .Exif -}}{{- if not .Date.IsZero -}}{{- $taken = .Date.Format "2006-01-02T15:04:05" -}}{{- end -}}{{- end -}}
+    {{- $alt := $note.alt | default (replaceRE `[-_]+` " " (path.Base .Name | strings.TrimSuffix (path.Ext .Name))) -}}
+    {{- $item := dict "thumb" $thumb "full" $full "alt" $alt "key" (printf "%s|%s" $taken $name) "name" $name -}}
+    {{- if in $named $name -}}{{- $first = $first | append $item -}}{{- else -}}{{- $rest = $rest | append $item -}}{{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $ordered := slice -}}
+{{- range $named -}}
+  {{- $n := . -}}
+  {{- range where $first "name" $n -}}{{- $ordered = $ordered | append . -}}{{- end -}}
+{{- end -}}
+{{- range sort $rest "key" "desc" -}}{{- $ordered = $ordered | append . -}}{{- end -}}
+{{- return $ordered -}}
