@@ -5,6 +5,7 @@
     if (!box) return;
     var list = document.getElementById('films-list');
     var profile = document.getElementById('films-profile');
+    var profileItem = profile.parentNode; // the "letterboxd" line, put back after the films
     var LB_URL = /^https:\/\/letterboxd\.com\//;
 
     function stars(r) {
@@ -33,13 +34,14 @@
             a.href = LB_URL.test(f.url || '') ? f.url : 'https://letterboxd.com/';
             a.target = '_blank';
             a.rel = 'noopener';
-            a.appendChild(el('span', 'film-title', f.title));
+            // Rating first, in a fixed-width column, so the stars line up from film to
+            // film and the titles end flush right like the other lines of the column.
             var s = stars(f.rating);
-            a.appendChild(el('span', 'film-stars', s));
-            // The heart's slot is always there, so the stars line up from film to film.
-            var like = el('span', 'film-like', '♥');
-            if (!f.liked) like.classList.add('is-off');
-            a.appendChild(like);
+            var meta = el('span', 'film-meta');
+            meta.appendChild(el('span', 'film-stars', s));
+            if (f.liked) meta.appendChild(el('span', 'film-like', '♥'));
+            a.appendChild(meta);
+            a.appendChild(el('span', 'film-title', f.title));
             var label = f.title + (f.year ? ' (' + f.year + ')' : '') +
                 (s ? ', rated ' + f.rating + ' out of 5' : '') + (f.liked ? ', liked' : '') +
                 (f.rewatch ? ', rewatched' : '') + ' (opens Letterboxd)';
@@ -49,6 +51,7 @@
             list.appendChild(li);
         });
         if (LB_URL.test(d.profile || '')) profile.href = d.profile;
+        list.appendChild(profileItem);
         box.hidden = false;
         box.classList.add('is-ready');
     }
