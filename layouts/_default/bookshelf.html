@@ -18,7 +18,7 @@
     <aside class="aside">
         <figure class="fig">
             {{ partial "picture.html" (dict "src" .Params.nightstand.src "alt" .Params.nightstand.alt "label" "the nightstand") }}
-            <figcaption class="caption">on the nightstand now: {{ partial "text.html" .Params.nightstand.title }}</figcaption>
+            <figcaption class="caption">on the nightstand now: {{ with .Params.nightstand.url }}<a href="{{ . }}" target="_blank" rel="noopener"><cite>{{ $.Params.nightstand.title }}</cite> ↗</a>{{ else }}{{ partial "text.html" .Params.nightstand.title }}{{ end }}</figcaption>
         </figure>
     </aside>
 </div>

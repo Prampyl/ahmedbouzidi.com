@@ -10,7 +10,7 @@
         {{ partial "spotify.html" . }}
         {{ partial "letterboxd.html" . }}
         {{ with .Params.now }}
-        <div class="now-row"><span>reading</span><span class="now-value">{{ partial "text.html" .reading }}</span></div>
+        <div class="now-row"><span>reading</span><span class="now-value">{{ with .readingUrl }}<a href="{{ . }}" target="_blank" rel="noopener"><cite>{{ $.Params.now.reading }}</cite> ↗</a>{{ else }}{{ partial "text.html" .reading }}{{ end }}</span></div>
         <div class="now-photo">
             {{- $pic := partial "picture.html" (dict "src" .photo.src "alt" .photo.alt "label" "last photo" "ratio" "4 / 3") }}
             {{- with .photo.full }}<a class="zoom" href="{{ . | relURL }}" aria-label="see the photo bigger">{{ $pic }}</a>{{ else }}{{ $pic }}{{ end }}
